@@ -23,6 +23,7 @@ const PRERENDER_ROUTES = [
   '/contact',
   '/logos',
   '/preview',
+  '/turkeyorhamvote',
 ];
 
 export default defineConfig({

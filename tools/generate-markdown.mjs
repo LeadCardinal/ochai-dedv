@@ -122,6 +122,8 @@ try {
       if (p === '/') include.push('/');
       else include.push(p, `${p}/`);
     }
+    // API routes (e.g. /api/vote) must invoke their Pages Functions; they are not in the sitemap.
+    include.push('/api/*');
     fs.writeFileSync(path.join(DIST, '_routes.json'), JSON.stringify({ version: 1, include, exclude: [] }, null, 2), 'utf8');
   }
 } catch (err) {

@@ -91,7 +91,7 @@ function stripComments(content) {
 }
 
 const SITE_ORIGIN = 'https://ochai.dev';
-const EXCLUDED_URLS = new Set(['/preview']);
+const EXCLUDED_URLS = new Set(['/preview', '/turkeyorhamvote']);
 
 function toAbsolute(url) {
   if (/^https?:\/\//.test(url)) return url;

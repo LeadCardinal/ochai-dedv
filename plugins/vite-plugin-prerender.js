@@ -108,6 +108,11 @@ export default function prerenderPlugin(routes = []) {
         out = out.replace(/<meta name="twitter:description"[^>]*>\s*/, '');
         out = out.replace(/<link rel="canonical"[^>]*>\s*/, '');
         out = out.replace(/<meta property="og:url"[^>]*>\s*/, '');
+        // A page that sets its own robots meta (e.g. noindex) replaces the shell's default
+        // "index, follow" instead of stacking a conflicting second tag.
+        if (parsed.head.meta && parsed.head.meta.includes('name="robots"')) {
+          out = out.replace(/<meta name="robots"[^>]*>\s*/, '');
+        }
         out = out.replace(/<meta property="og:video:height"[^>]*>\s*/, '');
         out = out.replace(/<meta property="og:video:width"[^>]*>\s*/, '');
         out = out.replace(/<meta property="og:video:type"[^>]*>\s*/, '');
