@@ -57,14 +57,14 @@ const SecurityBadge = () => {
     return () => { live = false; };
   }, []);
   return (
-    <Link to="/security/status/" className="inline-flex items-center gap-2 text-white hover:text-cyan-400 text-sm transition-colors" aria-label={'Security status. ' + label + '. Opens the live security page.'}>
+    <a href="/security/status/" className="inline-flex items-center gap-2 text-white hover:text-cyan-400 text-sm transition-colors" aria-label={'Security status. ' + label + '. Opens the live security page.'}>
       <svg viewBox="0 0 64 72" width="20" height="22" aria-hidden="true" focusable="false">
         <path d="M32 3 58 12v22c0 17-11 29-26 35C17 63 6 51 6 34V12z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
         <rect x="21" y="31" width="22" height="17" rx="3" fill="currentColor" />
         <path d="M25 31v-5a7 7 0 0 1 14 0v5" fill="none" stroke="currentColor" strokeWidth="4" />
       </svg>
       <span>{label}</span>
-    </Link>
+    </a>
   );
 };
 
