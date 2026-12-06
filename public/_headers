@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 # Cache-control for static assets
 /assets/*
@@ -15,22 +15,18 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# Catch-all for documents served via clean URLs (e.g. /apps/, /services/) —
-# the /*.html rule above only matches literal .html paths, which this site
-# never actually requests, so without this, HTML silently fell through to
-# Cloudflare Pages' default long-lived cache instead of revalidating.
-/*
+# Clean-URL documents (/apps/, /services/, ...) end in a slash
+/*/
   Cache-Control: public, max-age=0, must-revalidate
 
-# Agent discovery (RFC 8288 Link headers) - homepage only. Registered rel: describedby.
+# Homepage: revalidate + agent discovery (RFC 8288 Link headers)
 /
+  Cache-Control: public, max-age=0, must-revalidate
   Link: </llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"
 
-# Thanksgiving vote page: keep out of search indexes (page also carries a noindex meta tag)
 /turkeyorhamvote*
   X-Robots-Tag: noindex, nofollow
 
-# Markdown twins for AI agents
 /*.md
   Content-Type: text/markdown; charset=utf-8
   Content-Signal: ai-train=yes, search=yes, ai-input=yes
