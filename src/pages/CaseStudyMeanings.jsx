@@ -299,7 +299,7 @@ const CaseStudyMeanings = () => {
               transition={{ delay: 0.4 }}
               className="bg-gradient-to-br from-indigo-900/50 to-slate-900 border border-indigo-500/30 rounded-3xl p-8 text-center relative overflow-hidden"
             >
-              <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+              <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20"></div>
               <div className="relative z-10">
                 <div className="w-20 h-20 bg-indigo-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border border-indigo-400/30">
                   <Award className="w-10 h-10 text-indigo-400" />
