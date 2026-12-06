@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Mail, Linkedin, Twitter } from 'lucide-react';
@@ -37,6 +37,36 @@ const footerGroups = [
     ],
   },
 ];
+
+const SecurityBadge = () => {
+  const [label, setLabel] = useState('Security details');
+  useEffect(() => {
+    let live = true;
+    fetch('https://security-api.ochai.dev/status?host=' + encodeURIComponent(window.location.hostname))
+      .then((r) => r.json())
+      .then((d) => {
+        if (!live || !d || !d.checks || !d.summary || (d.summary.warn || 0) > 0) return;
+        const tls = d.checks.find((c) => c.id === 'tls13');
+        const m = Math.max(0, Math.round((Date.now() - new Date(d.checkedAt).getTime()) / 60000));
+        const parts = ['Checked live'];
+        if (tls && tls.status === 'pass') parts.push('TLS 1.3');
+        parts.push(m < 1 ? 'just now' : m + ' min ago');
+        setLabel(parts.join(' \u00b7 '));
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return (
+    <Link to="/security/status/" className="inline-flex items-center gap-2 text-white hover:text-cyan-400 text-sm transition-colors" aria-label={'Security status. ' + label + '. Opens the live security page.'}>
+      <svg viewBox="0 0 64 72" width="20" height="22" aria-hidden="true" focusable="false">
+        <path d="M32 3 58 12v22c0 17-11 29-26 35C17 63 6 51 6 34V12z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
+        <rect x="21" y="31" width="22" height="17" rx="3" fill="currentColor" />
+        <path d="M25 31v-5a7 7 0 0 1 14 0v5" fill="none" stroke="currentColor" strokeWidth="4" />
+      </svg>
+      <span>{label}</span>
+    </Link>
+  );
+};
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -130,6 +160,17 @@ const Footer = () => {
               ))}
             </div>
           </nav>
+
+          {/* Trust row: live security status + Cloudflare acknowledgement */}
+          <div className="flex flex-col items-center gap-3">
+            <SecurityBadge />
+            <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" aria-label="Built with Cloudflare">
+              <img src="/built-with-cloudflare.svg" alt="Built with Cloudflare" width={184} height={39} loading="lazy" />
+            </a>
+            <p className="text-slate-300 text-[11px] text-center max-w-md">
+              Cloudflare and the Cloudflare logo are trademarks of Cloudflare, Inc. OchAI is not affiliated with Cloudflare.
+            </p>
+          </div>
 
           {/* Copyright */}
           <motion.p
