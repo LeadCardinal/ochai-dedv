@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | OchAI</title>
+<meta name="description" content="Live security status for OchAI: TLS encryption, HSTS, Cloudflare protection and hosting, read directly from Cloudflare and tested in real time.">
+<link rel="canonical" href="https://ochai.dev/security/status/">
+<meta property="og:title" content="Security | OchAI">
+<meta property="og:description" content="Live security status read from Cloudflare and verified in real time.">
+<meta property="og:url" content="https://ochai.dev/security/status/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Security | OchAI">
+<meta name="twitter:description" content="Live security status read from Cloudflare and verified in real time.">
+<meta name="twitter:url" content="https://ochai.dev/security/status/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Security | OchAI","url":"https://ochai.dev/security/status/","description":"Live security status for OchAI, read from Cloudflare and tested in real time.","isPartOf":{"@type":"WebSite","name":"OchAI","url":"https://ochai.dev/"}}
+</script>
+<style>
+:root{--bg:#0b1220;--panel:#111a2e;--line:#22304d;--text:#e8edf7;--muted:#9fb0cf;--accent:#5ec8ff;--pass:#3ddc84;--warn:#ffb020;--info:#6ea8ff;--na:#7b8aa8}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.back{font-size:.9rem;text-decoration:none}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:.6em 0 .2em}
+.lede{color:var(--muted);margin:0 0 1.2em;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0}
+.stamp{color:var(--muted);font-size:.9rem}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.chip b{color:var(--text)}
+button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+h2{font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px}
+.row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--na)}
+.s-pass .dot{background:var(--pass)}.s-warn .dot{background:var(--warn)}.s-info .dot{background:var(--info)}
+.top{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between}
+.label{font-weight:600}
+.value{color:var(--text);overflow-wrap:anywhere}
+.detail{grid-column:2;color:var(--muted);font-size:.92rem}
+.src{grid-column:2;font-size:.76rem;letter-spacing:.03em;color:var(--na);text-transform:uppercase}
+.live{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.live b{color:var(--text)}
+.method li{margin:.4em 0;color:var(--muted)}
+.method strong{color:var(--text)}
+.skel{height:64px;border-radius:12px;background:linear-gradient(90deg,var(--panel),#16223c,var(--panel));background-size:200% 100%;animation:sh 1.4s infinite;margin-bottom:10px}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.err{border:1px solid var(--warn);border-radius:12px;padding:14px 16px;color:var(--warn)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="https://ochai.dev/">&larr; OchAI</a>
+<h1>Security, checked live</h1>
+<p class="lede">Nothing on this page is a static badge. Each line below is either read from our Cloudflare configuration, observed in a real request to this site, or clearly marked as a statement by the owner.</p>
+
+<div class="bar" aria-live="polite">
+  <span class="stamp" id="stamp">Checking&hellip;</span>
+  <span class="counts" id="counts"></span>
+  <button id="refresh" type="button">Re-check</button>
+</div>
+
+<div id="live" class="live" hidden></div>
+<div id="out"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<noscript><p class="err">This page loads its results with JavaScript. The method and scope are described below.</p></noscript>
+
+<h2>How this page works</h2>
+<ul class="method">
+  <li><strong>Read from Cloudflare.</strong> A small Cloudflare Worker uses a read-only API token (kept server-side, never sent to your browser) to read this site&rsquo;s SSL mode, TLS settings, DNS proxy status and firewall rules.</li>
+  <li><strong>Observed live.</strong> The same Worker requests this site and inspects what actually comes back: the HTTPS redirect, the HSTS header and other security headers.</li>
+  <li><strong>Declared by owner.</strong> Hosting and data-handling lines are statements, not measurements, and are labelled that way.</li>
+  <li><strong>Honest gaps.</strong> If a check can&rsquo;t be read, it says &ldquo;Not reported&rdquo;. It is never shown as passing by default.</li>
+  <li><strong>Cached briefly.</strong> Results are refreshed about every 10 minutes; the timestamp above shows when they were taken.</li>
+</ul>
+
+<h2>What this does not prove</h2>
+<p class="lede">A secure connection protects data in transit. It does not, by itself, prove the software behind the site is free of flaws. We treat security as ongoing work, not a finished state.</p>
+
+<h2>Report a concern</h2>
+<p class="lede">If you spot something that looks wrong, email <a href="mailto:jeremy@ochai.dev">jeremy@ochai.dev</a>. A machine-readable policy is at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+
+<footer>Cloudflare and the Cloudflare logo are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.</footer>
+</main>
+
+<script>
+(function(){
+  var API = "https://security-api.ochai.dev";
+  var HOST = location.hostname === "localhost" ? "ochai.dev" : location.hostname;
+  var SRC = {"cloudflare-api":"Read from Cloudflare","live-probe":"Observed live","platform":"Cloudflare platform behavior","declared":"Declared by owner"};
+  var out = document.getElementById("out"), stamp = document.getElementById("stamp"),
+      counts = document.getElementById("counts"), live = document.getElementById("live"),
+      btn = document.getElementById("refresh");
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function ago(iso){
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime())/60000));
+    return m < 1 ? "just now" : m === 1 ? "1 minute ago" : m + " minutes ago";
+  }
+
+  function render(d){
+    out.textContent = "";
+    var groups = {}, order = [];
+    d.checks.forEach(function(c){ if(!groups[c.group]){ groups[c.group] = []; order.push(c.group); } groups[c.group].push(c); });
+    order.forEach(function(g){
+      out.appendChild(el("h2", null, g));
+      groups[g].forEach(function(c){
+        var r = el("div", "row s-" + c.status);
+        r.appendChild(el("span", "dot"));
+        var top = el("div", "top");
+        top.appendChild(el("span", "label", c.label));
+        top.appendChild(el("span", "value", c.value));
+        r.appendChild(top);
+        r.appendChild(el("div", "detail", c.detail));
+        r.appendChild(el("div", "src", SRC[c.source] || c.source));
+        out.appendChild(r);
+      });
+    });
+    stamp.textContent = "Checked " + ago(d.checkedAt);
+    counts.textContent = "";
+    [["pass","Passing"],["info","Informational"],["warn","Needs attention"],["unavailable","Not reported"]].forEach(function(p){
+      var n = d.summary[p[0]] || 0;
+      if(!n) return;
+      var c = el("span", "chip"); c.appendChild(el("b", null, String(n))); c.appendChild(document.createTextNode(" " + p[1]));
+      counts.appendChild(c);
+    });
+  }
+
+  function fail(msg){
+    out.textContent = "";
+    out.appendChild(el("p", "err", msg));
+    stamp.textContent = "Check failed";
+  }
+
+  function load(){
+    stamp.textContent = "Checking…";
+    fetch(API + "/status?host=" + encodeURIComponent(HOST))
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(d.error) throw new Error(d.error); render(d); })
+      .catch(function(){ fail("Live results could not be loaded just now. Please try again in a moment."); });
+
+    fetch(API + "/connection", {cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(c){
+        if(!c.tlsVersion) return;
+        live.hidden = false;
+        live.textContent = "";
+        live.appendChild(document.createTextNode("Your connection to Cloudflare’s edge, negotiated just now: "));
+        live.appendChild(el("b", null, c.tlsVersion + (c.httpProtocol ? " over " + c.httpProtocol : "")));
+        if(c.tlsCipher) live.appendChild(document.createTextNode(" (" + c.tlsCipher + ")"));
+        live.appendChild(document.createTextNode("."));
+      }).catch(function(){});
+  }
+
+  btn.addEventListener("click", function(){ load(); });
+  load();
+})();
+</script>
+</body>
+</html>
