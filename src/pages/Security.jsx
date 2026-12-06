@@ -59,10 +59,10 @@ const Security = () => {
                 <span className="text-slate-300">
                   Email your findings to{" "}
                   <a
-                    href="mailto:Thebonsaiboi@thebonsaiboi.com"
+                    href="mailto:jeremy@ochai.dev"
                     className="text-cyan-400 hover:text-cyan-300 transition-colors"
                   >
-                    Thebonsaiboi@thebonsaiboi.com
+                    jeremy@ochai.dev
                   </a>
                   .
                 </span>
